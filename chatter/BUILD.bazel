@@ -11,6 +11,7 @@ ros2_cpp_binary(
     deps = [
         "@ros2_common_interfaces//:cpp_std_msgs",
         "@ros2_rclcpp//:rclcpp",
+        "//libcpp:hello_time",
     ],
 )
 

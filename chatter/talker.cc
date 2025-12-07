@@ -18,6 +18,8 @@
 #include "rclcpp/rclcpp.hpp"
 #include "std_msgs/msg/string.hpp"
 
+#include "libcpp/include/hello_time.hpp"
+
 /* This example creates a subclass of Node and uses a fancy C++11 lambda
  * function to shorten the callback syntax, at the expense of making the
  * code somewhat more difficult to understand at first glance. */
@@ -25,6 +27,7 @@
 class MinimalPublisher : public rclcpp::Node {
  public:
   MinimalPublisher() : Node("minimal_publisher"), count_(0) {
+    mytemplate::libcpp::print_localtime();
     declare_parameter("callback_period_ms", 500);
     auto callback_period_ms = get_parameter("callback_period_ms").as_int();
 
