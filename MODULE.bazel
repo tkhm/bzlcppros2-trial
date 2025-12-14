@@ -3,16 +3,10 @@ module(name = "bzlcppros2_trial")
 bazel_dep(name = "googletest", version = "1.17.0.bcr.1")
 
 bazel_dep(name = "bazel_clang_tidy")
-# git_override(
-#     module_name = "bazel_clang_tidy",
-#     commit = "bff5c59c843221b05ef0e37cef089ecc9d24e7da",
-#     remote = "https://github.com/erenon/bazel_clang_tidy.git",
-# )
-# Bazel 8.4.x faced sh_binary issue. Use a commit that addresses it until applied on the above repo.
 git_override(
     module_name = "bazel_clang_tidy",
-    commit = "6a5d80d2d81cf175e596db047bd9d93c8e5fc613",
-    remote = "https://github.com/tkhm/bazel_clang_tidy.git",
+    commit = "da986512bf1a46831d886fd090393b93b8967a5d",
+    remote = "https://github.com/erenon/bazel_clang_tidy.git",
 )
 
 bazel_dep(name = "com_github_mvukov_rules_ros2")
